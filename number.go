@@ -329,8 +329,6 @@ func (s *NumberSchema[T]) clone() *NumberSchema[T] {
 	}
 	c.BaseSchema = NewBaseSchema[T](&numberNode[T]{schema: c})
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 
@@ -531,7 +529,6 @@ func (s *BigIntSchema) Meta(fn func(m *MetaBuilder)) *BigIntSchema {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 

@@ -36,7 +36,6 @@ func Ptr[T any](inner Schema[T]) *PtrSchema[T] {
 		BaseSchema: NewBaseSchema[*T](n),
 		inner:      inner,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 

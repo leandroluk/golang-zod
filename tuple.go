@@ -133,8 +133,6 @@ func (s *TupleSchema) clone() *TupleSchema {
 	}
 	c.BaseSchema = NewBaseSchema[[]any](&tupleNode{schema: c})
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 

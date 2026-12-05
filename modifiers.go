@@ -35,16 +35,6 @@ func (n *optionalNode[T]) parse(ctx *parseCtx, in any) (any, bool) {
 	return None[T](), false
 }
 
-func inheritSlot(res interface{ setSlot(*AnySchema); updateSlot(AnySchema) }, inner any, self AnySchema) {
-	if b, ok := inner.(interface{ getSlot() *AnySchema }); ok {
-		s := b.getSlot()
-		if s != nil {
-			res.setSlot(s)
-			res.updateSlot(self)
-		}
-	}
-}
-
 // NewOptionalSchema creates an OptionalSchema wrapping inner.
 func NewOptionalSchema[T any](inner Schema[T]) OptionalSchema[T] {
 	node := &optionalNode[T]{inner: inner.node(), schema: inner}
@@ -52,7 +42,6 @@ func NewOptionalSchema[T any](inner Schema[T]) OptionalSchema[T] {
 		BaseSchema: NewBaseSchema[Option[T]](node),
 		inner:      inner,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 
@@ -97,7 +86,6 @@ func NewNullableSchema[T any](inner Schema[T]) NullableSchema[T] {
 		BaseSchema: NewBaseSchema[Nullable[T]](node),
 		inner:      inner,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 
@@ -142,7 +130,6 @@ func NewNullishSchema[T any](inner Schema[T]) NullishSchema[T] {
 		BaseSchema: NewBaseSchema[Option[Nullable[T]]](node),
 		inner:      inner,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 
@@ -193,7 +180,6 @@ func NewDefaultFuncSchema[T any](inner Schema[T], fn func() T) DefaultSchema[T] 
 		inner:      inner,
 		defaultFn:  fn,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 
@@ -238,7 +224,6 @@ func NewPrefaultFuncSchema[T any](inner Schema[T], fn func() T) PrefaultSchema[T
 		inner:      inner,
 		prefaultFn: fn,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 
@@ -293,7 +278,6 @@ func NewCatchFuncSchema[T any](inner Schema[T], fn func(issues []Issue) T) Catch
 		inner:      inner,
 		catchFn:    fn,
 	}
-	inheritSlot(&res.BaseSchema, inner, res)
 	return res
 }
 

@@ -259,8 +259,6 @@ func (s *StringSchema) clone() *StringSchema {
 	}
 	c.BaseSchema = NewBaseSchema[string](n)
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 

@@ -7,14 +7,14 @@ import (
 )
 
 type RedesignUser struct {
-	ID       string             `json:"id"`
-	Email    string             `json:"email"`
-	Name     string             `json:"name"`
-	Age      int                `json:"age"`
-	Score    float64            `json:"score"`
-	Active   bool               `json:"active"`
-	Nick     z.Option[string]   `json:"nick"`
-	Role     string             `json:"role"`
+	ID     string           `json:"id"`
+	Email  string           `json:"email"`
+	Name   string           `json:"name"`
+	Age    int              `json:"age"`
+	Score  float64          `json:"score"`
+	Active bool             `json:"active"`
+	Nick   z.Option[string] `json:"nick"`
+	Role   string           `json:"role"`
 }
 
 func TestObjectFieldAliasesAndChaining(t *testing.T) {

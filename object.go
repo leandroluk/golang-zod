@@ -206,9 +206,6 @@ func Object(build func(s *ObjectBuilder)) *ObjectSchema {
 
 	fields := make([]fieldEntry, 0, len(s.fields))
 	for _, f := range s.fields {
-		if f.schema == nil {
-			panic(fmt.Sprintf("z.Object: field %q registered without schema", f.name))
-		}
 		fields = append(fields, *f)
 	}
 
@@ -240,8 +237,6 @@ func (s *ObjectSchema) clone() *ObjectSchema {
 	}
 	c.BaseSchema = NewBaseSchema[Dyn](&objectNode{schema: c})
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 
@@ -287,9 +282,6 @@ func (s *ObjectSchema) Extend(build func(shape *ObjectBuilder)) *ObjectSchema {
 
 	// Replace existing or append
 	for _, newF := range sub.fields {
-		if newF.schema == nil {
-			panic(fmt.Sprintf("z.Object: field %q registered without schema in Extend", newF.name))
-		}
 		found := false
 		for i, oldF := range c.fields {
 			if oldF.name == newF.name {

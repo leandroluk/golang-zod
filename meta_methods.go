@@ -6,7 +6,6 @@ func (s *CodecSchema[A, B]) Meta(fn func(m *MetaBuilder)) *CodecSchema[A, B] {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -16,7 +15,6 @@ func (s *CustomSchema[T]) Meta(fn func(m *MetaBuilder)) *CustomSchema[T] {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -26,7 +24,6 @@ func (s *JSONSchema) Meta(fn func(m *MetaBuilder)) *JSONSchema {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -36,7 +33,6 @@ func (s *NaNSchema) Meta(fn func(m *MetaBuilder)) *NaNSchema {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -46,7 +42,6 @@ func (s *NonOptionalSchema[T]) Meta(fn func(m *MetaBuilder)) *NonOptionalSchema[
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -56,7 +51,6 @@ func (s *PipeSchema[T, U]) Meta(fn func(m *MetaBuilder)) *PipeSchema[T, U] {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -66,7 +60,6 @@ func (s *PreprocessSchema[T]) Meta(fn func(m *MetaBuilder)) *PreprocessSchema[T]
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -76,7 +69,6 @@ func (s *RefinedSchema[T]) Meta(fn func(m *MetaBuilder)) *RefinedSchema[T] {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -86,7 +78,6 @@ func (s *SuccessSchema) Meta(fn func(m *MetaBuilder)) *SuccessSchema {
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }
 
@@ -96,6 +87,5 @@ func (s *TransformSchema[T, U]) Meta(fn func(m *MetaBuilder)) *TransformSchema[T
 	b := NewMetaBuilder(s.GetMeta())
 	fn(b)
 	c.SetMeta(b.Build())
-	c.updateSlot(&c)
 	return &c
 }

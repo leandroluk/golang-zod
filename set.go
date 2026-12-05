@@ -117,8 +117,6 @@ func (s *SetSchema[T]) clone() *SetSchema[T] {
 	}
 	c.BaseSchema = NewBaseSchema[map[T]struct{}](&setNode[T]{schema: c})
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 

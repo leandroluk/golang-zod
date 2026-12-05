@@ -33,7 +33,6 @@ func extractContext(ctxs []context.Context) context.Context {
 type BaseSchema[T any] struct {
 	innerNode node
 	meta      Meta
-	slot      *AnySchema
 }
 
 // NewBaseSchema creates a new BaseSchema wrapping an untyped engine node.
@@ -58,20 +57,6 @@ func (s BaseSchema[T]) getMeta() Meta {
 // GetMeta returns the schema's metadata.
 func (s BaseSchema[T]) GetMeta() Meta {
 	return s.meta
-}
-
-func (s *BaseSchema[T]) setSlot(slot *AnySchema) {
-	s.slot = slot
-}
-
-func (s BaseSchema[T]) getSlot() *AnySchema {
-	return s.slot
-}
-
-func (s BaseSchema[T]) updateSlot(newSch AnySchema) {
-	if s.slot != nil {
-		*s.slot = newSch
-	}
 }
 
 func (s *BaseSchema[T]) setMeta(m Meta) {

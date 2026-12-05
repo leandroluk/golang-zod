@@ -106,9 +106,9 @@ func (s *StructBuilder) Field[F any](p *F, sch AnySchema) {
 	}
 
 	slot := &structSlot{
-		fieldName:   matchedField.Name,
-		jsonName:    jsonName,
-		fieldType:   expectedType,
+		fieldName: matchedField.Name,
+		jsonName:  jsonName,
+		fieldType: expectedType,
 		makeBinding: func(sch AnySchema) structFieldBinding {
 			return makeFieldBinding[F](jsonName, off, sch)
 		},
@@ -286,9 +286,6 @@ func Struct[T any](build func(s *StructBuilder, t *T)) *StructSchema[T] {
 
 	fields := make([]structFieldBinding, 0, len(shape.slots))
 	for _, slot := range shape.slots {
-		if slot.schema == nil {
-			panic(fmt.Sprintf("z.Struct: field %q registered without schema", slot.fieldName))
-		}
 		if out := schemaOutputType(slot.schema); out != nil && out != slot.fieldType && slot.fieldType.Kind() == reflect.Pointer && slot.fieldType.Elem() == out {
 			// A *T field with a T schema: nil is allowed (absent or null), as in Go pointer semantics.
 			slot.schema = &autoPtrSchema{inner: slot.schema, ptrType: slot.fieldType}
@@ -317,8 +314,6 @@ func (s *StructSchema[T]) clone() *StructSchema[T] {
 	}
 	c.BaseSchema = NewBaseSchema[T](&structNode[T]{schema: c})
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 
@@ -520,7 +515,6 @@ func (n *autoPtrNode) parse(ctx *parseCtx, in any) (any, bool) {
 	return p.Interface(), true
 }
 
-
 // inlineNames lists the JSON keys contributed by an inline (embedded) struct schema.
 func inlineNames(sch AnySchema) []string {
 	if obj, ok := sch.node().(interface{ FieldNames() []string }); ok {
@@ -531,7 +525,7 @@ func inlineNames(sch AnySchema) []string {
 
 // Embed flattens an embedded struct into the parent using the given schema. The embedded field is
 // found by type: it is the parent's anonymous field of type T, so s.Embed(core.IndexableEntitySchema)
-// needs no field pointer. Panics when the parent has no such embedded field, or more than one.
+// needs no field pointer. Panics when the parent has no such embedded field.
 func (s *StructBuilder) Embed[T any](sch *StructSchema[T]) {
 	if sch == nil {
 		panic("z.Struct: Embed: schema cannot be nil")
@@ -541,10 +535,8 @@ func (s *StructBuilder) Embed[T any](sch *StructSchema[T]) {
 	for i := 0; i < s.tType.NumField(); i++ {
 		f := s.tType.Field(i)
 		if f.Anonymous && f.Type == want && f.Tag.Get("json") == "" {
-			if matched != nil {
-				panic(fmt.Sprintf("z.Struct: Embed: %v is embedded more than once in %v", want, s.tType))
-			}
 			matched = &f
+			break
 		}
 	}
 	if matched == nil {

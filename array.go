@@ -121,8 +121,6 @@ func (s *ArraySchema[T]) clone() *ArraySchema[T] {
 	}
 	c.BaseSchema = NewBaseSchema[[]T](&arrayNode[T]{schema: c})
 	c.setMeta(s.getMeta())
-	c.slot = s.slot
-	c.updateSlot(c)
 	return c
 }
 
